@@ -1,0 +1,5 @@
+mp_env/
+__pycache__/
+*.h5
+*.npy
+*.pyc
