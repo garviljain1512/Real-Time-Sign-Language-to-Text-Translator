@@ -1,0 +1,44 @@
+body {
+  width: 320px;
+  margin: 0;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #0f172a;
+  color: white;
+}
+
+/* Title */
+h3 {
+  margin: 5px 0 10px;
+}
+
+/* Webcam preview */
+video {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 8px;
+  border: 2px solid #38bdf8;
+  background: black;
+}
+
+/* Output block */
+.output {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Letter result */
+#letter {
+  display: block;
+  font-size: 28px;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+/* Word result */
+#word {
+  display: block;
+  font-size: 20px;
+  color: #facc15;
+}

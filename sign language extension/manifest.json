@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Live Sign Language Translator",
+  "version": "1.0",
+  "description": "Real-time sign language translator",
+
+  "permissions": [
+    "activeTab"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1:8001/*"
+  ],
+
+  "action": {
+    "default_popup": "frontend.html"
+  }
+}

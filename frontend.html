@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Sign Language Translator</title>
+</head>
+
+<body style="text-align:center; font-family:sans-serif; background:#0f172a; color:white;">
+  <h2>🤟 Live Sign Language Translator</h2>
+
+  <video id="video" autoplay muted width="420"
+         style="border:3px solid #38bdf8; border-radius:10px;"></video>
+
+  <canvas id="canvas" width="420" height="315" hidden></canvas>
+
+  <h3>Letter: <span id="letter">-</span></h3>
+  <h3>Word: <span id="word">-</span></h3>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const letterEl = document.getElementById("letter");
+const wordEl = document.getElementById("word");
+
+// ✅ YOUR BACKEND PORT = 8001
+const ws = new WebSocket("ws://127.0.0.1:8001/translate");
+
+let socketReady = false;
+
+ws.onopen = () => {
+  console.log("✅ Connected to backend");
+  socketReady = true;
+};
+
+ws.onerror = (e) => {
+  console.error("❌ WebSocket error:", e);
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  if (data.letter) letterEl.innerText = data.letter;
+  if (data.word) wordEl.innerText = data.word;
+};
+
+// CAMERA ACCESS
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(stream => video.srcObject = stream)
+  .catch(() => alert("Camera permission denied"));
+
+// SEND FRAMES (macOS safe rate)
+setInterval(() => {
+  if (!socketReady || video.readyState !== 4) return;
+
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const base64 = canvas
+    .toDataURL("image/jpeg", 0.6)
+    .split(",")[1];
+
+  ws.send(base64);
+}, 300);
+</script>
+</body>
+</html>
